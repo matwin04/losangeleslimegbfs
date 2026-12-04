@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest -v
+      - run: pip install jsonschema
+      - name: Validate sample feeds against the official GBFS schemas
+        run: |
+          for v in 2.3 3.0; do
+            python -m lime_gbfs from-file --gbfs-version $v --out out-$v tests/fixtures/*.json
+            python scripts/validate.py out-$v
+          done

@@ -1,0 +1,16 @@
+{
+  "data": {
+    "id": "user_map_view",
+    "type": "map_view",
+    "attributes": {
+      "bikes": [
+        {"id": "ET-AAAAAAAAAAAAAAAAAAAAAAAAAAAA", "type": "bikes", "attributes": {"status": "locked", "plate_number": "XYZ-123", "latitude": 34.0481, "longitude": -118.2551, "last_activity_at": "2026-12-04T17:55:12.000Z", "type_name": "scooter", "battery_level": "high", "meter_range": 32186, "last_three": "123", "rate_plan": "$1.00 to unlock + $0.39/min"}},
+        {"id": "ET-BBBBBBBBBBBBBBBBBBBBBBBBBBBB", "type": "bikes", "attributes": {"status": "locked", "plate_number": "XYZ-456", "latitude": 34.0502, "longitude": -118.2489, "last_activity_at": "2026-12-04T16:10:00.000Z", "type_name": "electric", "battery_level": "medium", "meter_range": null, "last_three": "456"}},
+        {"id": "ET-CCCCCCCCCCCCCCCCCCCCCCCCCCCC", "type": "bikes", "attributes": {"status": "maintenance", "latitude": 34.0455, "longitude": -118.2602, "last_activity_at": "2026-12-03T09:00:00Z", "type_name": "scooter", "battery_level": "low"}},
+        {"id": "ET-FARAWAY0000000000000000000000", "type": "bikes", "attributes": {"status": "locked", "latitude": 37.785, "longitude": -122.41, "type_name": "scooter", "meter_range": 10000}}
+      ],
+      "zones": [],
+      "clusters": [{"type": "clusters", "attributes": {"latitude": 34.05, "longitude": -118.25, "cluster_size": 12}}]
+    }
+  }
+}

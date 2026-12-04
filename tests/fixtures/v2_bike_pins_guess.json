@@ -1,0 +1,8 @@
+{
+  "data": {
+    "bike_pins": [
+      {"id": "ET-BBBBBBBBBBBBBBBBBBBBBBBBBBBB", "latitude": 34.0502, "longitude": -118.2489, "vehicle_type": "electric", "battery_level": 55},
+      {"id": "ET-DDDDDDDDDDDDDDDDDDDDDDDDDDDD", "lat": 34.0601, "lng": -118.2401, "vehicle_type": "scooter"}
+    ]
+  }
+}
