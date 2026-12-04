@@ -1,0 +1,60 @@
+# Optional: scan Lime on a schedule and publish the feed to GitHub Pages.
+# Setup: Settings > Secrets and variables > Actions, add LIME_AUTH_TOKEN, LIME_WEB_SESSION,
+# LIME_DEVICE_TOKEN and GBFS_ID_SALT; then Settings > Pages > Source: "GitHub Actions".
+# The job skips itself when LIME_AUTH_TOKEN is not configured.
+name: Publish GBFS feed
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: gbfs-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - id: check
+        env:
+          LIME_AUTH_TOKEN: ${{ secrets.LIME_AUTH_TOKEN }}
+        run: echo "configured=$([ -n "$LIME_AUTH_TOKEN" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.check.outputs.configured == 'true'
+        uses: actions/checkout@v4
+      - if: steps.check.outputs.configured == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: steps.check.outputs.configured == 'true'
+        env:
+          LIME_AUTH_TOKEN: ${{ secrets.LIME_AUTH_TOKEN }}
+          LIME_WEB_SESSION: ${{ secrets.LIME_WEB_SESSION }}
+          LIME_DEVICE_TOKEN: ${{ secrets.LIME_DEVICE_TOKEN }}
+          GBFS_ID_SALT: ${{ secrets.GBFS_ID_SALT }}
+          GBFS_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          LIME_REQUEST_DELAY: "0.5"
+        run: python -m lime_gbfs build --out public
+      - if: steps.check.outputs.configured == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

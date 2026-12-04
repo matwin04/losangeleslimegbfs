@@ -1,0 +1,17 @@
+{
+  "_comment": "Areas of greater Los Angeles that are scanned for Lime vehicles. Each area is a bounding box [sw_lat, sw_lng, ne_lat, ne_lng]; it is split into a grid of query points spaced `step_km` apart. Edit freely: add or remove areas to match where Lime currently operates.",
+  "step_km": 1.0,
+  "areas": [
+    {"name": "Downtown LA", "bbox": [34.020, -118.280, 34.070, -118.220]},
+    {"name": "Echo Park / Silver Lake / Los Feliz", "bbox": [34.070, -118.300, 34.120, -118.240]},
+    {"name": "Hollywood", "bbox": [34.085, -118.360, 34.110, -118.300]},
+    {"name": "West Hollywood", "bbox": [34.075, -118.395, 34.100, -118.345]},
+    {"name": "Koreatown / Mid-City", "bbox": [34.040, -118.360, 34.085, -118.280]},
+    {"name": "USC / Exposition Park", "bbox": [34.000, -118.300, 34.035, -118.260]},
+    {"name": "Westwood / UCLA", "bbox": [34.045, -118.460, 34.080, -118.420]},
+    {"name": "Santa Monica", "bbox": [34.000, -118.515, 34.050, -118.460]},
+    {"name": "Venice / Mar Vista / Marina del Rey", "bbox": [33.975, -118.480, 34.010, -118.420]},
+    {"name": "Culver City / Palms", "bbox": [33.990, -118.420, 34.035, -118.370]},
+    {"name": "Long Beach", "bbox": [33.755, -118.215, 33.800, -118.120]}
+  ]
+}
